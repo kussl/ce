@@ -1,0 +1,37 @@
+# Default PHP-FPM profile: official/recommended values with conservative load limits.
+# Official PHP manual: https://www.php.net/manual/en/
+
+host: egs
+pool_path: /etc/php/8.5/fpm/pool.d/www.conf
+values:
+  user: www-data
+  group: www-data
+  listen: /run/php/php8.5-fpm.sock
+  listen.owner: www-data
+  listen.group: www-data
+  pm: dynamic
+
+  # Criteria: cap concurrent PHP-FPM workers to prevent process overload.
+  pm.max_children: '5'
+
+  # Criteria: start with a modest warm pool.
+  pm.start_servers: '2'
+
+  # Criteria: keep at least one idle worker available.
+  pm.min_spare_servers: '1'
+
+  # Criteria: allow a small idle reserve without excessive worker count.
+  pm.max_spare_servers: '3'
+
+  # Criteria: limit process spawn bursts during load spikes.
+  pm.max_spawn_rate: '32'
+
+  # Criteria: 0 means worker processes are not periodically respawned.
+  pm.max_requests: '0'
+
+  # Criteria: 0 means PHP request termination timeout is off.
+  request_terminate_timeout: '0'
+
+  # Criteria: fixed knob, 500 in every profile. It only takes effect on a php-fpm
+  # restart (the monitor restarts php once at startup; switches are reloads).
+  listen.backlog: '500'

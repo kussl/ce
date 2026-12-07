@@ -1,0 +1,38 @@
+# Middle PHP-FPM profile. pm.* pool values need a php-fpm restart (a reload ignores
+# them), so they stay equal to the default profile; only reload-able values differ.
+# Official PHP manual: https://www.php.net/manual/en/
+
+host: egs
+pool_path: /etc/php/8.5/fpm/pool.d/www.conf
+values:
+  user: www-data
+  group: www-data
+  listen: /run/php/php8.5-fpm.sock
+  listen.owner: www-data
+  listen.group: www-data
+  pm: dynamic
+
+  # Criteria: restart-only, kept equal to default.
+  pm.max_children: '5'
+
+  # Criteria: start with a modest warm pool (as default).
+  pm.start_servers: '2'
+
+  # Criteria: keep at least one idle worker available.
+  pm.min_spare_servers: '1'
+
+  # Criteria: restart-only, kept equal to default.
+  pm.max_spare_servers: '3'
+
+  # Criteria: limit process spawn bursts during load spikes (as default).
+  pm.max_spawn_rate: '32'
+
+  # Criteria: 0 means worker processes are not periodically respawned.
+  pm.max_requests: '0'
+
+  # Criteria: 0 means PHP request termination timeout is off.
+  request_terminate_timeout: '0'
+
+  # Criteria: fixed knob, 500 in every profile. It only takes effect on a php-fpm
+  # restart (the monitor restarts php once at startup; switches are reloads).
+  listen.backlog: '500'

@@ -1,0 +1,21 @@
+host: egs
+conf_path: /etc/mysql/mariadb.conf.d/50-server.cnf
+values:
+  # values currently active in 50-server.cnf
+  pid-file: /run/mysqld/mysqld.pid
+  basedir: /usr
+  bind-address: 127.0.0.1
+  expire_logs_days: '10'
+  # typical tunables, set to their official MariaDB 11.8 defaults
+  max_connections: '152'
+  max_allowed_packet: 16M
+  innodb_buffer_pool_size: 128M
+  innodb_buffer_pool_instances: 8
+  innodb_log_file_size: 96M
+  innodb_flush_log_at_trx_commit: 1
+  innodb_open_files: 2000
+  key_buffer_size: 128M
+  wait_timeout: '28800'
+  interactive_timeout: '28800'
+  character_set_server: utf8mb4
+  collation_server: utf8mb4_uca1400_ai_ci
